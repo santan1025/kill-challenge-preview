@@ -1,0 +1,283 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<script src="mock.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kill Challenge admin | YE Esports</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0b1624">
+<link rel="icon" type="image/png" sizes="64x64" href="assets/favicon-64.png">
+<style>
+*,*::before,*::after{box-sizing:border-box}
+@font-face{font-family:"Saira";font-style:normal;font-weight:400 800;font-stretch:75% 100%;font-display:swap;src:url(assets/saira-latin.woff2) format("woff2")}
+:root{--ink:#eef2f7;--soft:#c3cfdc;--red:#d8110d;--red-hi:#ff3b2f;--gold:#f7bc37;--green:#1f8f4e;--navy:#13395b;--deep:#060d17;--panel:#0f1e31;--field:#081322;--fd:"Saira","Arial Narrow",sans-serif;--ft:"Saira",system-ui,sans-serif}
+body{margin:0;background:var(--deep);color:var(--ink);font-family:var(--ft);line-height:1.45}
+a{color:inherit}
+button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.d{font-family:var(--fd);font-stretch:75%;font-weight:800;text-transform:uppercase;line-height:.95;margin:0}
+.top{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:.8rem;padding:.6rem clamp(.8rem,3vw,2rem);background:#060d17;border-bottom:2px solid var(--red)}
+.top img{width:34px;height:37px}
+.top h1{font-size:1.5rem;flex:1}
+.top select{font:600 .95rem var(--ft);background:var(--field);color:var(--ink);border:1px solid #4d6a8c;padding:.45rem .5rem;min-height:40px;max-width:46vw}
+.top .btn--sm{flex:none}
+@media (max-width:560px){.top{flex-wrap:wrap}.top h1{font-size:1.25rem}.top select{order:3;flex:1 1 100%;max-width:none}}
+.wrap{max-width:1180px;margin:0 auto;padding:1.2rem clamp(.8rem,3vw,2rem) 4rem}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 1.1rem;border:0;cursor:pointer;background:var(--red);color:#fff;font:700 .92rem/1 var(--ft);letter-spacing:.05em;text-transform:uppercase;clip-path:polygon(10px 0,100% 0,calc(100% - 10px) 100%,0 100%)}
+.btn:hover{background:var(--red-hi)}
+.btn[disabled]{opacity:.5;cursor:wait}
+.btn--ok{background:var(--green)}.btn--ok:hover{background:#25a35a}
+.btn--line{background:transparent;box-shadow:inset 0 0 0 2px currentColor}
+.btn--sm{min-height:36px;padding:0 .8rem;font-size:.8rem}
+.login{max-width:420px;margin:12vh auto;background:var(--panel);border-top:4px solid var(--red);padding:1.6rem}
+.login h2{font-size:2.2rem;margin-bottom:1rem}
+.field{display:grid;gap:.3rem;margin-bottom:.9rem}
+.field label{font-weight:700}
+.field input,.field textarea{font:500 1rem var(--ft);color:var(--ink);background:var(--field);border:1px solid #4d6a8c;border-bottom:2px solid #7d97b5;padding:.65rem .7rem;min-height:44px;width:100%;border-radius:0}
+.msg{min-height:1.4em;font-weight:600;margin:.4rem 0 0}
+.bad{color:#ff8a80}.good{color:#7fe0a3}
+.tabs{display:flex;flex-wrap:wrap;gap:.4rem;margin:0 0 1rem}
+.tabs button{border:0;cursor:pointer;background:#13243a;color:var(--ink);font:800 1.2rem var(--fd);font-stretch:75%;text-transform:uppercase;padding:.55rem .9rem;border-bottom:3px solid transparent}
+.tabs button[aria-selected=true]{background:var(--navy);border-color:var(--gold)}
+.tabs b{font-family:var(--ft);font-stretch:100%;font-size:.8rem;background:var(--red);padding:.05rem .45rem;margin-left:.35rem;vertical-align:2px}
+.bar2{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;justify-content:space-between;margin-bottom:1rem;color:var(--soft)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:1rem}
+.card{background:var(--panel);border-left:4px solid var(--gold);display:grid;grid-template-rows:auto 1fr;overflow:hidden}
+.card.approved{border-color:var(--green)}.card.rejected{border-color:var(--red)}
+.shot{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;background:#13243a;cursor:zoom-in;border:0;padding:0}
+.shot img{width:100%;height:100%;object-fit:cover;display:block}
+.body{padding:.9rem;display:grid;gap:.5rem;align-content:start}
+.who{font:800 1.5rem/1 var(--fd);font-stretch:75%;text-transform:uppercase}
+.meta{font-size:.9rem;color:var(--soft)}
+.meta b{color:var(--ink)}
+.row{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center}
+.kills{display:flex;align-items:center;gap:.5rem;font-weight:700}
+.kills input{width:78px;font:800 1.3rem var(--ft);text-align:center;background:var(--field);color:var(--ink);border:1px solid #4d6a8c;min-height:40px}
+.reason{width:100%;font:500 .95rem var(--ft);background:var(--field);color:var(--ink);border:1px solid #4d6a8c;padding:.5rem;min-height:40px}
+.tag{display:inline-block;font:700 .75rem var(--ft);letter-spacing:.08em;text-transform:uppercase;padding:.15rem .45rem;background:#13243a}
+.empty{padding:2rem;text-align:center;background:var(--panel);color:var(--soft)}
+table{width:100%;border-collapse:collapse;font-size:.92rem}
+th,td{text-align:left;padding:.55rem .6rem;border-bottom:1px solid rgba(201,210,220,.12);vertical-align:top}
+th{color:var(--soft);font-size:.78rem;letter-spacing:.1em;text-transform:uppercase}
+.scroll{overflow-x:auto}
+.set{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:1rem}
+.box{background:var(--panel);padding:1.2rem;border-top:3px solid var(--red)}
+.box h3{font-size:1.7rem;margin-bottom:.8rem}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:0 .8rem}
+dialog{border:0;padding:0;background:transparent;max-width:96vw;max-height:94vh}
+dialog::backdrop{background:rgba(0,0,0,.88)}
+dialog img{display:block;max-width:96vw;max-height:88vh;object-fit:contain}
+dialog form{text-align:right;margin-top:.4rem}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<section class="login" id="loginBox">
+  <h2 class="d">Admin login</h2>
+  <form id="loginForm">
+    <div class="field"><label for="em">Email</label><input id="em" type="email" autocomplete="username" required></div>
+    <div class="field"><label for="pw">Password</label><input id="pw" type="password" autocomplete="current-password" required></div>
+    <button class="btn" type="submit">Log in</button>
+    <p class="msg" id="loginMsg" role="status"></p>
+  </form>
+</section>
+
+<div id="app" hidden>
+  <header class="top">
+    <img src="assets/crest-128.webp" alt="" width="34" height="37">
+    <h1 class="d">Kill Challenge admin</h1>
+    <select id="camp" aria-label="Challenge"></select>
+    <button class="btn btn--line btn--sm" id="logout" type="button">Log out</button>
+  </header>
+  <main class="wrap">
+    <div class="tabs" role="tablist">
+      <button role="tab" data-t="pending" aria-selected="true">Pending<b id="nPending">0</b></button>
+      <button role="tab" data-t="approved" aria-selected="false">Approved</button>
+      <button role="tab" data-t="rejected" aria-selected="false">Rejected</button>
+      <button role="tab" data-t="clips" aria-selected="false">Clips<b id="nClips">0</b></button>
+      <button role="tab" data-t="players" aria-selected="false">Players</button>
+      <button role="tab" data-t="settings" aria-selected="false">Winner &amp; challenges</button>
+    </div>
+    <div class="bar2"><span id="sum"></span><span class="row"><button class="btn btn--line btn--sm" id="refresh" type="button">Refresh</button><button class="btn btn--sm" id="csv" type="button">Download CSV</button></span></div>
+    <p class="msg" id="appMsg" role="status"></p>
+    <div id="view"></div>
+  </main>
+</div>
+
+<dialog id="zoom"><img id="zoomImg" alt="Screenshot, full size"><form method="dialog"><button class="btn btn--sm">Close</button></form></dialog>
+
+<script>
+{
+const SB = 'https://vowufrqiivvhrvtyirjb.supabase.co';
+const KEY = 'sb_publishable_9AKh-aaauqr2u65dFs6tFQ_xCr9Lbqw';
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+let ses = JSON.parse(sessionStorage.getItem('kc_ses') || 'null');
+let tab = 'pending', slug = '', camps = [], data = [];
+
+async function auth(body, grant) {
+  const r = await fetch(SB + '/auth/v1/token?grant_type=' + grant, { method: 'POST', headers: { apikey: KEY, 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+  const j = await r.json(); if (!r.ok) throw new Error(j.error_description || j.msg || 'Login failed');
+  ses = { at: j.access_token, rt: j.refresh_token, exp: Date.now() + (j.expires_in - 60) * 1000 };
+  sessionStorage.setItem('kc_ses', JSON.stringify(ses));
+}
+async function token() {
+  if (ses && Date.now() > ses.exp) { try { await auth({ refresh_token: ses.rt }, 'refresh_token'); } catch (e) { logout(); throw e; } }
+  return ses.at;
+}
+async function rpc(fn, args) {
+  const r = await fetch(SB + '/rest/v1/rpc/' + fn, { method: 'POST', headers: { apikey: KEY, Authorization: 'Bearer ' + await token(), 'Content-Type': 'application/json' }, body: JSON.stringify(args || {}) });
+  const j = await r.json().catch(() => null);
+  if (!r.ok) throw new Error((j && j.message) || ('Error ' + r.status));
+  return j;
+}
+async function sign(paths) {
+  if (!paths.length) return {};
+  const r = await fetch(SB + '/storage/v1/object/sign/kc-screenshots', { method: 'POST', headers: { apikey: KEY, Authorization: 'Bearer ' + await token(), 'Content-Type': 'application/json' }, body: JSON.stringify({ expiresIn: 3600, paths }) });
+  const j = await r.json(); const out = {};
+  if (Array.isArray(j)) j.forEach(x => { if (x.signedURL) out[x.path] = SB + '/storage/v1' + x.signedURL; });
+  return out;
+}
+function logout() { sessionStorage.removeItem('kc_ses'); ses = null; $('app').hidden = true; $('loginBox').hidden = false; }
+$('logout').onclick = () => { fetch(SB + '/auth/v1/logout', { method: 'POST', headers: { apikey: KEY, Authorization: 'Bearer ' + (ses && ses.at) } }).catch(() => {}); logout(); };
+const note = (t, ok) => { $('appMsg').textContent = t; $('appMsg').className = 'msg ' + (ok ? 'good' : 'bad'); };
+const when = t => t ? new Date(t).toLocaleString('en-IN', { timeZone: 'Asia/Kolkata', day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit' }) : '';
+
+$('loginForm').addEventListener('submit', async e => {
+  e.preventDefault(); const m = $('loginMsg'); m.className = 'msg'; m.textContent = 'Logging in…';
+  try { await auth({ email: $('em').value.trim(), password: $('pw').value }, 'password'); await start(); }
+  catch (x) { m.className = 'msg bad'; m.textContent = x.message === 'Invalid login credentials' ? 'Wrong email or password.' : x.message; }
+});
+
+async function start() {
+  const ok = await rpc('kc_is_admin');
+  if (!ok) { logout(); $('loginMsg').className = 'msg bad'; $('loginMsg').textContent = 'This account is not an admin.'; return; }
+  $('loginBox').hidden = true; $('app').hidden = false;
+  camps = await rpc('kc_admin_campaigns');
+  const today = new Date(Date.now() + (window.KC_SHIFT || 0)).toLocaleDateString('en-CA', { timeZone: 'Asia/Kolkata' });
+  const cur = camps.find(c => c.start_date <= today && c.end_date >= today) || camps[0];
+  $('camp').innerHTML = camps.map(c => '<option value="' + esc(c.slug) + '">' + esc(c.title) + '</option>').join('');
+  slug = cur ? cur.slug : ''; $('camp').value = slug;
+  load();
+}
+$('camp').onchange = () => { slug = $('camp').value; load(); };
+document.querySelectorAll('[role=tab]').forEach(b => b.onclick = () => {
+  tab = b.dataset.t; document.querySelectorAll('[role=tab]').forEach(x => x.setAttribute('aria-selected', x === b)); load();
+});
+$('refresh').onclick = () => load();
+
+async function counts() {
+  try {
+    const [p, c] = await Promise.all([rpc('kc_admin_list', { p_slug: slug, p_status: 'pending' }), rpc('kc_admin_clips', { p_status: 'new' })]);
+    $('nPending').textContent = p.length; $('nClips').textContent = c.length;
+  } catch (e) {}
+}
+
+async function load() {
+  note(''); $('view').innerHTML = '<div class="empty">Loading…</div>'; counts();
+  try {
+    if (['pending', 'approved', 'rejected'].includes(tab)) return subs();
+    if (tab === 'clips') return clips();
+    if (tab === 'players') return players();
+    return settings();
+  } catch (x) { $('view').innerHTML = '<div class="empty">Could not load: ' + esc(x.message) + '</div>'; }
+}
+
+async function subs() {
+  data = await rpc('kc_admin_list', { p_slug: slug, p_status: tab });
+  $('sum').textContent = data.length + ' ' + tab + (tab === 'pending' ? ', oldest first' : '');
+  if (!data.length) { $('view').innerHTML = '<div class="empty">' + (tab === 'pending' ? 'Nothing waiting for review.' : 'Nothing here yet.') + '</div>'; return; }
+  const urls = await sign(data.map(d => d.screenshot_path));
+  $('view').innerHTML = '<div class="grid">' + data.map((d, i) => `
+    <article class="card ${d.status}">
+      <button class="shot" type="button" data-z="${esc(urls[d.screenshot_path] || '')}" aria-label="Zoom screenshot">${urls[d.screenshot_path] ? '<img loading="lazy" alt="" src="' + esc(urls[d.screenshot_path]) + '">' : ''}</button>
+      <div class="body">
+        <div class="who">${esc(d.bgmi_name)}</div>
+        <div class="meta"><b>${esc(d.full_name)}</b> · ID ${esc(d.bgmi_id)}${d.instagram ? ' · @' + esc(d.instagram) : ''}</div>
+        <div class="meta">${esc(d.match_date)} · Match ${d.match_no} · sent ${when(d.created_at)}${d.reviewed_at ? ' · reviewed ' + when(d.reviewed_at) : ''}</div>
+        <div class="kills">Kills <input type="number" min="0" max="99" value="${d.kills}" id="k${i}" aria-label="Kills"> ${d.kills !== d.claimed_kills ? '<span class="tag">claimed ' + d.claimed_kills + '</span>' : ''}</div>
+        ${d.reject_reason ? '<div class="meta bad">Rejected: ' + esc(d.reject_reason) + '</div>' : ''}
+        <input class="reason" id="why${i}" placeholder="Reason, if rejecting" maxlength="200" value="">
+        <div class="row">
+          ${d.status !== 'approved' ? `<button class="btn btn--ok btn--sm" data-a="approved" data-i="${i}">Approve</button>` : ''}
+          ${d.status !== 'rejected' ? `<button class="btn btn--sm" data-a="rejected" data-i="${i}">Reject</button>` : ''}
+          ${d.status !== 'pending' ? `<button class="btn btn--line btn--sm" data-a="pending" data-i="${i}">Back to pending</button>` : ''}
+        </div>
+      </div>
+    </article>`).join('') + '</div>';
+}
+
+$('view').addEventListener('click', async e => {
+  const z = e.target.closest('[data-z]');
+  if (z && z.dataset.z) { $('zoomImg').src = z.dataset.z; $('zoom').showModal(); return; }
+  const b = e.target.closest('[data-a]'); if (!b) return;
+  const i = +b.dataset.i, d = data[i], act = b.dataset.a;
+  if (act === 'rejected' && !$('why' + i).value.trim()) { $('why' + i).focus(); note('Type a reason before rejecting.'); return; }
+  const k = parseInt($('k' + i).value, 10);
+  if (!(k >= 0 && k <= 99)) { note('Kills must be 0 to 99.'); return; }
+  b.disabled = true;
+  try { await rpc('kc_admin_review', { p_id: d.id, p_status: act, p_reason: $('why' + i).value.trim() || null, p_kills: k }); note(d.bgmi_name + ' match ' + d.match_no + ': ' + act + '.', true); load(); }
+  catch (x) { note(x.message); b.disabled = false; }
+});
+$('view').addEventListener('change', async e => {
+  const s = e.target.closest('[data-clip]'); if (!s) return;
+  try { await rpc('kc_admin_clip_status', { p_id: s.dataset.clip, p_status: s.value }); note('Clip marked ' + s.value + '.', true); counts(); } catch (x) { note(x.message); }
+});
+
+async function clips() {
+  data = await rpc('kc_admin_clips', { p_status: null });
+  $('sum').textContent = data.length + ' clips (all challenges)';
+  if (!data.length) { $('view').innerHTML = '<div class="empty">No clips yet.</div>'; return; }
+  $('view').innerHTML = '<div class="scroll"><table><thead><tr><th>Sent</th><th>Player</th><th>Instagram</th><th>Clip</th><th>Status</th></tr></thead><tbody>' + data.map(c => `
+    <tr><td>${when(c.created_at)}</td><td><b>${esc(c.bgmi_name)}</b><br><span class="meta">${esc(c.bgmi_id)}</span></td>
+    <td>${c.instagram ? '<a href="https://www.instagram.com/' + encodeURIComponent(c.instagram) + '/" target="_blank" rel="noopener">@' + esc(c.instagram) + '</a>' : '-'}</td>
+    <td><a href="${esc(c.url)}" target="_blank" rel="noopener noreferrer">Open clip</a>${c.note ? '<br><span class="meta">' + esc(c.note) + '</span>' : ''}</td>
+    <td><select data-clip="${c.id}" aria-label="Clip status">${['new', 'posted', 'featured', 'hidden'].map(s => '<option' + (s === c.status ? ' selected' : '') + '>' + s + '</option>').join('')}</select></td></tr>`).join('') + '</tbody></table></div><p class="meta">Posted = you shared it on Instagram. Featured = it also shows on the website.</p>';
+}
+
+async function players() {
+  data = await rpc('kc_admin_players');
+  $('sum').textContent = data.length + ' registered players (all challenges)';
+  if (!data.length) { $('view').innerHTML = '<div class="empty">No players yet.</div>'; return; }
+  $('view').innerHTML = '<div class="scroll"><table><thead><tr><th>Joined</th><th>BGMI name</th><th>BGMI ID</th><th>Name</th><th>WhatsApp</th><th>Instagram</th><th>City</th></tr></thead><tbody>' +
+    data.map(p => `<tr><td>${when(p.created_at)}</td><td><b>${esc(p.bgmi_name)}</b></td><td>${esc(p.bgmi_id)}</td><td>${esc(p.full_name)}</td><td><a href="https://wa.me/91${esc(p.whatsapp)}" target="_blank" rel="noopener">${esc(p.whatsapp)}</a></td><td>${esc(p.instagram)}</td><td>${esc(p.city)}</td></tr>`).join('') + '</tbody></table></div>';
+}
+
+function settings() {
+  const c = camps.find(x => x.slug === slug) || {};
+  $('sum').textContent = '';
+  $('view').innerHTML = `<div class="set">
+    <form class="box" id="winForm"><h3 class="d">Winner banner</h3>
+      <p class="meta">Shows above the leaderboard for: <b>${esc(c.title || '')}</b>. Leave empty to hide it.</p>
+      <div class="field"><label for="wn">Winner (BGMI name)</label><input id="wn" maxlength="40" value="${esc(c.winner_name || '')}"></div>
+      <div class="field"><label for="wt">Line under it</label><input id="wt" maxlength="160" value="${esc(c.winner_note || '')}" placeholder="Wins the Spinbot GS-2P gaming sleeves. Congrats!"></div>
+      <button class="btn">Save banner</button></form>
+    <form class="box" id="campForm"><h3 class="d">New or edit challenge</h3>
+      <p class="meta">Use a new short code (like jan-2027) for a new challenge. The public page shows one code, so tell me when you start a new one and I'll point the page at it.</p>
+      <div class="two"><div class="field"><label for="cs">Short code</label><input id="cs" required pattern="[a-z0-9-]{3,40}" value="${esc(c.slug || '')}"></div>
+      <div class="field"><label for="ct">Title</label><input id="ct" required value="${esc(c.title || '')}"></div>
+      <div class="field"><label for="c1">Start date</label><input id="c1" type="date" required value="${esc(c.start_date || '')}"></div>
+      <div class="field"><label for="c2">End date</label><input id="c2" type="date" required value="${esc(c.end_date || '')}"></div>
+      <div class="field"><label for="cm">Matches per day</label><input id="cm" type="number" min="1" max="10" value="${c.max_matches_per_day || 3}"></div>
+      <div class="field"><label for="ck">Max kills per match</label><input id="ck" type="number" min="1" max="99" value="${c.max_kills || 99}"></div></div>
+      <div class="field"><label for="cp">Prize</label><input id="cp" value="${esc(c.prize || '')}"></div>
+      <button class="btn">Save challenge</button></form></div>`;
+  $('winForm').onsubmit = async e => { e.preventDefault(); try { await rpc('kc_admin_set_winner', { p_slug: slug, p_name: $('wn').value, p_note: $('wt').value }); camps = await rpc('kc_admin_campaigns'); note('Winner banner saved.', true); } catch (x) { note(x.message); } };
+  $('campForm').onsubmit = async e => { e.preventDefault(); try { await rpc('kc_admin_save_campaign', { p_slug: $('cs').value.trim(), p_title: $('ct').value.trim(), p_start: $('c1').value, p_end: $('c2').value, p_prize: $('cp').value.trim(), p_max_matches: +$('cm').value, p_max_kills: +$('ck').value }); note('Challenge saved.', true); const keep = $('cs').value.trim(); await start(); slug = keep; $('camp').value = keep; } catch (x) { note(x.message.includes('check') ? 'Check the code (small letters, numbers, dashes) and the dates.' : x.message); } };
+}
+
+$('csv').onclick = async () => {
+  try {
+    const all = await rpc('kc_admin_list', { p_slug: slug, p_status: null });
+    const cols = ['created_at', 'match_date', 'match_no', 'status', 'kills', 'claimed_kills', 'bgmi_name', 'bgmi_id', 'full_name', 'whatsapp', 'instagram', 'city', 'reviewed_at', 'reject_reason', 'screenshot_path'];
+    const cell = v => { let s = String(v ?? ''); if (/^[=+\-@]/.test(s)) s = "'" + s; return '"' + s.replace(/"/g, '""') + '"'; };
+    const csv = [cols.join(',')].concat(all.map(r => cols.map(c => cell(r[c])).join(','))).join('\r\n');
+    const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob(['\ufeff' + csv], { type: 'text/csv' })); a.download = 'kill-challenge-' + slug + '.csv'; a.click();
+  } catch (x) { note(x.message); }
+};
+
+if (ses) start().catch(() => logout());
+}
+</script>
+</body>
+</html>

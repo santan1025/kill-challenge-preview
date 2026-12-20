@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kill Challenge live preview</title>
+<meta name="claude:search" content="A clickable preview of the YE Esports BGMI Kill Challenge web page and its admin page. You can register a player, upload a match screenshot, approve it as admin and watch the leaderboard update. Dark navy, red and gold gaming style with a guide to how each part works.">
+<style>
+@font-face{font-family:"Saira";font-weight:400 800;font-stretch:75% 100%;src:url(assets/saira-latin.woff2) format("woff2")}
+:root{color-scheme:dark;--bg:#060d17;--panel:#0f1e31;--ink:#eef2f7;--soft:#c3cfdc;--red:#d8110d;--gold:#f7bc37;--line:rgba(201,210,220,.16)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Saira",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Saira","Arial Narrow",sans-serif;font-stretch:75%;font-weight:800;text-transform:uppercase;line-height:1;margin:0}
+.top{display:flex;flex-wrap:wrap;gap:.6rem 1.2rem;align-items:center;justify-content:space-between;padding:.8rem 1rem;border-bottom:2px solid var(--red);background:#0b1624}
+.top h1{font-size:clamp(1.6rem,4vw,2.3rem)}
+.top h1 span{color:var(--red)}
+.ctl{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center}
+.seg{display:inline-flex;background:#13243a;padding:3px}
+.seg button{border:0;background:transparent;color:var(--soft);font:700 .9rem "Saira",sans-serif;padding:.55rem .8rem;min-height:40px;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--red);color:#fff}
+.seg button:focus-visible,.reset:focus-visible,summary:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.reset{border:1px solid var(--line);background:transparent;color:var(--soft);font:600 .85rem "Saira",sans-serif;padding:.5rem .8rem;min-height:40px;cursor:pointer}
+.lbl{font-size:.8rem;color:var(--soft);margin-right:.2rem}
+.main{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:1rem;padding:1rem;align-items:start}
+.guide{background:var(--panel);padding:1.1rem;border-top:3px solid var(--gold);position:sticky;top:1rem;max-height:calc(100vh - 2rem);overflow:auto}
+.guide h2{font-size:1.6rem;margin:0 0 .6rem}
+.guide ol{margin:0 0 1rem;padding-left:1.2rem}
+.guide li{margin:.35rem 0}
+.guide p{margin:.4rem 0;color:var(--soft);font-size:.95rem}
+.guide b{color:var(--ink);overflow-wrap:anywhere}
+details{border-top:1px solid var(--line);padding:.6rem 0}
+summary{cursor:pointer;font-weight:700;color:var(--ink)}
+details p{font-size:.92rem}
+.note{background:#13243a;border-left:3px solid var(--red);padding:.6rem .8rem;font-size:.9rem;color:var(--soft)}
+.stage{display:grid;gap:1rem;grid-template-columns:minmax(0,1fr)}
+.stage.both{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.frame{background:#000;border:1px solid var(--line);display:flex;flex-direction:column}
+.frame header{display:flex;justify-content:space-between;align-items:center;padding:.4rem .7rem;font-size:.82rem;color:var(--soft);background:#0b1624;border-bottom:1px solid var(--line)}
+.frame header b{color:var(--gold);font-weight:700}
+.frame iframe{display:block;width:100%;height:calc(100vh - 150px);min-height:560px;border:0;background:#060d17;margin:0 auto}
+.phone iframe{width:390px;max-width:100%}
+@media(max-width:900px){.main{grid-template-columns:minmax(0,1fr)}.guide{position:static;max-height:none}.stage.both{grid-template-columns:minmax(0,1fr)}.frame iframe{height:80vh}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="top">
+  <h1>Kill Challenge <span>live preview</span></h1>
+  <div class="ctl">
+    <span class="lbl">Pretend it's</span>
+    <div class="seg" id="day" role="group" aria-label="Pretend date">
+      <button data-v="before">20 Dec (before)</button><button data-v="during">24 Dec (during)</button><button data-v="after">1 Jan (after)</button>
+    </div>
+    <span class="lbl">Show</span>
+    <div class="seg" id="show" role="group" aria-label="Which page">
+      <button data-v="player">Player page</button><button data-v="admin">Admin page</button><button data-v="both">Both</button>
+    </div>
+    <div class="seg" id="size" role="group" aria-label="Screen size">
+      <button data-v="phone">Phone</button><button data-v="full">Full width</button>
+    </div>
+    <button class="reset" id="reset" type="button">Clear preview data</button>
+  </div>
+</div>
+<div class="main">
+  <aside class="guide">
+    <h2>Try it in 2 minutes</h2>
+    <ol>
+      <li>Keep <b>24 Dec (during)</b> on. Open the <b>Player page</b> and fill in <b>Register free</b> with any made-up details.</li>
+      <li>In <b>Submit kills</b>, type the same BGMI ID and the last 4 digits of the WhatsApp number. Then add kills and pick any picture as the screenshot, and press Submit.</li>
+      <li>Switch to <b>Admin page</b>. Log in with <b>esportsyatharthayaenterprise@gmail.com</b> (in this preview any password works). Your upload is waiting in <b>Pending</b>: tap the picture to zoom, then Approve.</li>
+      <li>Back on the Player page, the <b>Leaderboard</b> now shows your player. Try <b>1 Jan (after)</b> too, and set a winner in the admin page's <b>Winner</b> tab.</li>
+    </ol>
+    <p class="note">This is a <b>preview copy</b>. Everything you type stays in your own browser and is not saved to the real database. The real site will start with an empty leaderboard.</p>
+
+    <details open><summary>How the player page works</summary>
+      <p><b>Countdown:</b> before 21 Dec it says "Starts in", during the challenge "Ends in", after 31 Dec 11:59 PM it says "Challenge closed". All times are India time.</p>
+      <p><b>Register:</b> once per player. A BGMI ID can only register once, and the WhatsApp number must be 10 digits.</p>
+      <p><b>Submit kills:</b> BGMI ID plus the last 4 WhatsApp digits proves it's really them. Up to 3 matches a day, kills 0 to 99, and each needs a screenshot. The upload button opens the phone gallery, and the picture is shrunk before uploading. A 4th upload on the same day is refused.</p>
+      <p><b>Same-day rule:</b> uploads always count for today's date. Tomorrow they can't add yesterday's matches.</p>
+      <p><b>Leaderboard:</b> only approved matches count. Tied players share a rank, and the top 3 get gold, silver and bronze. "Find your rank" filters by BGMI name. Phone numbers, Instagram and city are never shown.</p>
+      <p><b>Best moment:</b> players paste a clip link and tick permission. You see it in the admin page's Clips tab.</p>
+    </details>
+    <details><summary>How the admin page works</summary>
+      <p><b>Login:</b> only your esports Gmail account is an admin. Anyone else who tries is refused, even with their own account.</p>
+      <p><b>Pending:</b> oldest first. Each card shows the player, date, match number, kills (you can correct the number) and the screenshot (tap to zoom). Approve, or type a reason and Reject.</p>
+      <p><b>Approved / Rejected:</b> history. "Back to pending" undoes a mistake.</p>
+      <p><b>Clips:</b> each link with the player's Instagram, so you can repost and tag them. Mark each as posted, featured or hidden.</p>
+      <p><b>Players:</b> everyone registered, with WhatsApp links. <b>Download CSV</b> exports all submissions to Excel. In this preview the download is blocked, but it works on the real site.</p>
+      <p><b>Winner &amp; challenges:</b> set the winner banner on 1 Jan, and set up the next weekly or monthly challenge.</p>
+    </details>
+    <details><summary>What keeps it safe</summary>
+      <p>The public can only register, upload and read the leaderboard. They can't read anyone's phone number or screenshots. Screenshots are only visible to you, through short-lived links. Fake uploads without a valid check are blocked. I tested all of this on the real database.</p>
+    </details>
+  </aside>
+  <div class="stage" id="stage"></div>
+</div>
+<script>
+{
+  const st = { day: 'during', show: 'player', size: 'phone' };
+  try { Object.assign(st, JSON.parse(localStorage.getItem('kc_demo_ui') || '{}')); st.day = localStorage.getItem('kc_demo_day') || st.day; } catch (e) {}
+  const frames = { player: ['Player page', 'yatharthayaenterprise.com/esports/kill-challenge/', 'player.html'], admin: ['Admin page', 'yatharthayaenterprise.com/esports/kill-challenge/admin/', 'admin.html'] };
+  function render() {
+    for (const k of ['day', 'show', 'size']) document.querySelectorAll('#' + k + ' button').forEach(b => b.setAttribute('aria-pressed', b.dataset.v === st[k]));
+    const list = st.show === 'both' ? ['player', 'admin'] : [st.show];
+    const stage = document.getElementById('stage');
+    stage.className = 'stage' + (st.show === 'both' ? ' both' : '');
+    stage.innerHTML = list.map(k => '<section class="frame ' + (st.size === 'phone' ? 'phone' : '') + '"><header><b>' + frames[k][0] + '</b><span>' + frames[k][1] + '</span></header><iframe title="' + frames[k][0] + ' preview" src="' + frames[k][2] + '?v=' + Date.now() + '"></iframe></section>').join('');
+    window.__kcday = st.day;
+    try { localStorage.setItem('kc_demo_ui', JSON.stringify({ show: st.show, size: st.size })); localStorage.setItem('kc_demo_day', st.day); } catch (e) {}
+  }
+  for (const k of ['day', 'show', 'size']) document.getElementById(k).addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; st[k] = b.dataset.v; render(); });
+  document.getElementById('reset').addEventListener('click', () => { window.__kcdb = null; try { localStorage.removeItem('kc_demo_db'); } catch (e) {} render(); });
+  render();
+}
+</script>
+</body>
+</html>

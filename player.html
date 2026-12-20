@@ -1,0 +1,529 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<script src="mock.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kill Challenge, 21 to 31 Dec | YE Esports BGMI</title>
+<meta name="description" content="Free BGMI Kill Challenge by YE Esports, 21 to 31 December 2026. Register, upload your Classic match kills daily, and climb the live leaderboard. One winner gets mobile gaming sleeves.">
+<link rel="canonical" href="https://yatharthayaenterprise.com/esports/kill-challenge/">
+<meta name="theme-color" content="#0b1624">
+<link rel="icon" type="image/png" sizes="64x64" href="assets/favicon-64.png">
+<meta property="og:type" content="website">
+<meta property="og:title" content="BGMI Kill Challenge, 21 to 31 Dec | YE Esports">
+<meta property="og:description" content="Free entry. Upload your Classic match kills every day. Most verified kills wins.">
+<meta property="og:url" content="https://yatharthayaenterprise.com/esports/kill-challenge/">
+<meta property="og:image" content="https://yatharthayaenterprise.com/esports/assets/og-esports.jpg">
+<style>
+*,*::before,*::after{box-sizing:border-box}
+@font-face{font-family:"Saira";font-style:normal;font-weight:400 800;font-stretch:75% 100%;font-display:swap;src:url(assets/saira-latin.woff2) format("woff2")}
+:root{
+  --ink:#eef2f7;--soft:#c3cfdc;--red:#d8110d;--red-hi:#ff3b2f;--gold:#f7bc37;--silver:#c9d2dc;--bronze:#d08a4e;
+  --navy:#13395b;--deep:#060d17;--canvas:#0b1624;--panel:#0f1e31;--field:#081322;
+  --fd:"Saira","Arial Narrow",sans-serif;--ft:"Saira",system-ui,sans-serif;--bar:96px;
+}
+html{overflow-x:clip;scroll-padding-top:calc(var(--bar) + 12px)}
+body{margin:0;background:var(--deep);color:var(--ink);font-family:var(--ft);line-height:1.5;overflow-x:clip}
+img,svg{max-width:100%}
+a{color:inherit}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.d{font-family:var(--fd);font-stretch:75%;font-weight:800;text-transform:uppercase;letter-spacing:-.01em;line-height:.9;margin:0}
+.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(1rem,4vw,2.5rem)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.6rem;min-height:52px;padding:0 1.7rem;border:0;cursor:pointer;background:var(--red);color:#fff;text-decoration:none;
+  font:700 1rem/1 var(--ft);font-stretch:85%;letter-spacing:.06em;text-transform:uppercase;
+  clip-path:polygon(14px 0,100% 0,calc(100% - 14px) 100%,0 100%);transition:background-color .15s ease-out,transform .15s ease-out}
+.btn:hover{background:var(--red-hi);transform:translateY(-2px)}
+.btn[disabled]{opacity:.55;cursor:not-allowed;transform:none}
+.btn--line{background:transparent;box-shadow:inset 0 0 0 2px currentColor;clip-path:none}
+.btn--line:hover{background:rgba(238,242,247,.1)}
+.btn--wa{background:#1f8f4e}.btn--wa:hover{background:#25a35a}
+
+/* bar (same as the rest of /esports) */
+.bar{position:fixed;inset:0 0 auto 0;z-index:50;height:var(--bar);display:flex;flex-direction:column;background:#060d17;border-bottom:2px solid var(--red)}
+.bar__row{display:flex;align-items:stretch;height:64px}
+.bar__mark{display:flex;align-items:center;gap:.7rem;padding:0 1.2rem;text-decoration:none;color:var(--ink);background:var(--navy)}
+.bar__mark img{width:40px;height:43px}
+.bar__mark b{font-size:1.6rem}
+.bar__nav{flex:1;display:flex;align-items:stretch;justify-content:center;gap:.2rem}
+.bar__nav a{display:flex;align-items:center;padding:0 clamp(.5rem,1vw,1.1rem);color:var(--ink);text-decoration:none;font:800 1.35rem var(--fd);font-stretch:75%;text-transform:uppercase;border-bottom:3px solid transparent;transition:border-color .15s ease-out}
+.bar__nav a:hover{border-color:var(--red)}
+.bar__menu{display:none}
+.bar__tick{height:30px;flex:none;overflow:hidden;display:flex;align-items:center;background:#0b1624;border-top:1px solid rgba(201,210,220,.14)}
+.bar__tape{display:flex;white-space:nowrap;animation:tape 40s linear infinite}
+.bar__tape span{font:700 .85rem var(--ft);text-transform:uppercase;letter-spacing:.1em;color:var(--silver);padding:0 1.6rem}
+.bar__tape span b{color:var(--gold)}
+@keyframes tape{to{transform:translateX(-50%)}}
+.bar__cta{display:flex;align-items:center;padding:0 1.8rem;background:var(--red);color:#fff;text-decoration:none;font:800 1.6rem var(--fd);font-stretch:75%;text-transform:uppercase}
+.bar__cta:hover{background:var(--red-hi)}
+
+/* hero */
+.hero{position:relative;padding:calc(var(--bar) + clamp(2rem,5vw,4rem)) 0 clamp(2.5rem,5vw,4rem);background:
+  radial-gradient(120% 80% at 85% 10%,rgba(216,17,13,.22),transparent 60%),
+  linear-gradient(180deg,#0b1624 0%,#060d17 100%);border-bottom:1px solid rgba(201,210,220,.14);overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(201,210,220,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(201,210,220,.05) 1px,transparent 1px);background-size:48px 48px;mask-image:linear-gradient(180deg,#000 30%,transparent);pointer-events:none}
+.hero__grid{position:relative;display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(2rem,4vw,4rem);align-items:center}
+.kick{display:inline-flex;flex-wrap:wrap;gap:.5rem;margin:0 0 1rem;padding:0;list-style:none}
+.kick li{font:700 .85rem var(--ft);letter-spacing:.12em;text-transform:uppercase;padding:.35rem .7rem;background:#13243a;color:var(--silver)}
+.kick li.free{background:var(--gold);color:#0b1624}
+.hero h1{font-size:clamp(3.6rem,11vw,8.6rem)}
+.hero h1 span{display:block;color:var(--red)}
+.dates{margin:1rem 0 0;font:800 clamp(1.4rem,3.2vw,2.1rem)/1.1 var(--fd);font-stretch:75%;text-transform:uppercase;color:var(--ink)}
+.dates small{display:block;margin-top:.3rem;font:500 1rem var(--ft);text-transform:none;color:var(--soft)}
+.clock{margin:1.6rem 0 0;display:flex;flex-wrap:wrap;align-items:flex-end;gap:.6rem}
+.clock__lbl{width:100%;font:700 .9rem var(--ft);letter-spacing:.12em;text-transform:uppercase;color:var(--gold)}
+.clock__u{min-width:72px;padding:.55rem .6rem .45rem;background:#0f1e31;border-top:3px solid var(--red);text-align:center}
+.clock__u b{display:block;font:800 2.4rem/1 var(--fd);font-stretch:75%;font-variant-numeric:tabular-nums}
+.clock__u span{font-size:.78rem;letter-spacing:.1em;text-transform:uppercase;color:var(--soft)}
+.clock__done{font:800 2rem var(--fd);font-stretch:75%;text-transform:uppercase;color:var(--gold)}
+.hero__btns{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:1.8rem}
+.prize{position:relative;background:#0f1e31;border:1px solid rgba(247,188,55,.35);padding:clamp(1.2rem,3vw,2rem);clip-path:polygon(0 0,calc(100% - 26px) 0,100% 26px,100% 100%,26px 100%,0 calc(100% - 26px))}
+.prize__tag{font:700 .85rem var(--ft);letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin:0}
+.prize__art{display:block;margin:1rem auto;width:min(100%,300px);aspect-ratio:4/3;object-fit:contain}
+.prize h2{font-size:clamp(1.8rem,4vw,2.6rem)}
+.prize p{margin:.6rem 0 0;color:var(--soft)}
+
+/* sections */
+.sec{padding:clamp(3rem,7vw,5.5rem) 0;border-bottom:1px solid rgba(201,210,220,.1)}
+.sec--alt{background:#0b1624}
+.sec__head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:1rem;margin-bottom:clamp(1.5rem,3vw,2.4rem)}
+.sec__head h2{font-size:clamp(2.6rem,7vw,4.6rem)}
+.sec__head h2 span{color:var(--red)}
+.sec__head p{margin:0;color:var(--soft);max-width:46ch}
+.num{font:800 1rem var(--fd);font-stretch:75%;color:var(--gold);letter-spacing:.1em;display:block;margin-bottom:.4rem}
+
+.keys{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px;background:rgba(201,210,220,.12);margin-bottom:1.6rem}
+.key{background:#0b1624;padding:1.3rem 1.2rem}
+.key b{display:block;font:800 clamp(2.6rem,6vw,4rem)/.9 var(--fd);font-stretch:75%;text-transform:uppercase;color:var(--gold)}
+.key span{display:block;margin-top:.5rem;color:var(--soft);max-width:30ch}
+.list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.7rem 2rem}
+.list li{position:relative;padding-left:1.9rem;color:var(--ink)}
+.list li::before{content:"";position:absolute;left:0;top:.35em;width:14px;height:8px;border-left:3px solid var(--red);border-bottom:3px solid var(--red);transform:rotate(-45deg)}
+
+/* forms */
+.duo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(1.2rem,3vw,2rem);align-items:start}
+.panel{background:var(--panel);border-top:4px solid var(--red);padding:clamp(1.2rem,3vw,2.2rem);clip-path:polygon(0 0,100% 0,100% calc(100% - 22px),calc(100% - 22px) 100%,0 100%)}
+.panel h3{font-size:clamp(2rem,4.5vw,2.8rem);margin-bottom:.4rem}
+.panel > p{margin:0 0 1.2rem;color:var(--soft)}
+.form{display:grid;grid-template-columns:1fr 1fr;gap:1rem 1.1rem}
+.field{display:grid;gap:.3rem;align-content:start}
+.full{grid-column:1/-1}
+.field label{font-weight:700;color:#fff}
+.field input{font:500 1rem var(--ft);color:var(--ink);background:var(--field);border:1px solid #4d6a8c;border-bottom:2px solid #7d97b5;padding:.75rem .8rem;min-height:48px;width:100%;border-radius:0}
+.field input:focus{outline:none;border-color:var(--red);background:#0a1626}
+.hint{font-size:.88rem;color:var(--soft)}
+.check{grid-column:1/-1;display:flex;gap:.7rem;align-items:flex-start;font-size:.98rem;color:var(--ink)}
+.check input{width:22px;height:22px;flex:none;margin:.15rem 0 0;accent-color:var(--red)}
+.msg{grid-column:1/-1;margin:0;min-height:1.5em;font-weight:600}
+.msg.bad{color:#ff8a80}.msg.good{color:#7fe0a3}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.matches{grid-column:1/-1;display:grid;gap:.8rem}
+.match{display:grid;grid-template-columns:auto 110px minmax(0,1fr);gap:.8rem;align-items:center;background:#13243a;padding:.8rem}
+.match__n{font:800 1.5rem/1 var(--fd);font-stretch:75%;text-transform:uppercase;color:var(--gold);min-width:4.6rem}
+.match input[type=number]{font:700 1.2rem var(--ft);text-align:center}
+.pick{position:relative;display:flex;align-items:center;gap:.6rem;min-height:48px;padding:.4rem .7rem;background:var(--field);border:1px dashed #7d97b5;cursor:pointer;font-weight:600;overflow:hidden}
+.pick input{position:absolute;inset:0;opacity:0;cursor:pointer}
+.pick img{width:40px;height:40px;object-fit:cover;flex:none}
+.pick span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pick:focus-within{outline:3px solid var(--gold);outline-offset:2px}
+.match__st{grid-column:1/-1;margin:0;font-size:.92rem;font-weight:600}
+.match__st:empty{display:none}
+.gate{grid-column:1/-1;padding:1rem;background:#13243a;border-left:4px solid var(--gold);margin:0}
+
+/* leaderboard */
+.lb__tools{display:flex;flex-wrap:wrap;gap:1rem;align-items:center;justify-content:space-between;margin-bottom:1rem}
+.lb__tools .field{min-width:min(100%,320px)}
+.upd{color:var(--soft);font-size:.95rem;margin:0}
+.winner{display:none;margin-bottom:1.2rem;padding:1.2rem 1.4rem;background:linear-gradient(90deg,rgba(247,188,55,.22),rgba(247,188,55,.05));border-left:5px solid var(--gold)}
+.winner.show{display:block}
+.winner p{margin:.3rem 0 0;color:var(--soft)}
+.winner h3{font-size:clamp(2rem,5vw,3rem);color:var(--gold)}
+.pod{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.8rem;margin-bottom:.8rem;align-items:end}
+.pod__c{position:relative;background:#0f1e31;padding:1rem 1rem 1.1rem;border-top:4px solid var(--c);clip-path:polygon(0 0,100% 0,100% calc(100% - 16px),calc(100% - 16px) 100%,0 100%)}
+.pod__c.p1{--c:var(--gold);padding-top:1.6rem;background:linear-gradient(180deg,rgba(247,188,55,.16),#0f1e31 70%)}
+.pod__c.p2{--c:var(--silver)}.pod__c.p3{--c:var(--bronze)}
+.pod__r{font:800 1rem var(--fd);font-stretch:75%;letter-spacing:.08em;text-transform:uppercase;color:var(--c)}
+.pod__n{display:block;margin:.3rem 0 .6rem;font:800 clamp(1.4rem,3vw,2rem)/1 var(--fd);font-stretch:75%;text-transform:uppercase;overflow-wrap:anywhere}
+.kc{display:inline-flex;align-items:center;gap:.4rem;font:800 1.6rem/1 var(--fd);font-stretch:75%;font-variant-numeric:tabular-nums}
+.kc svg{width:20px;height:20px;flex:none;color:var(--red)}
+.pod__c.p1 .kc{font-size:2.6rem}.pod__c.p1 .kc svg{width:28px;height:28px}
+.pod__m{display:block;margin-top:.3rem;font-size:.85rem;color:var(--soft)}
+.feed{list-style:none;margin:0;padding:0;display:grid;gap:4px}
+.feed li{display:grid;grid-template-columns:52px minmax(0,1fr) auto auto;gap:.9rem;align-items:center;padding:.6rem .9rem;background:linear-gradient(90deg,rgba(19,36,58,.95),rgba(19,36,58,.35))}
+.feed li.hit{outline:2px solid var(--gold);outline-offset:-2px}
+.feed .rk{font:800 1.3rem var(--fd);font-stretch:75%;color:var(--soft);text-align:center}
+.feed .nm{font-weight:700;overflow-wrap:anywhere}
+.feed .mt{font-size:.85rem;color:var(--soft)}
+.feed li.g1 .rk{color:var(--gold)}.feed li.g2 .rk{color:var(--silver)}.feed li.g3 .rk{color:var(--bronze)}
+@media (max-width:640px){.pod{grid-template-columns:1fr}.pod__c.p1{order:-1}.feed li{grid-template-columns:40px minmax(0,1fr) auto}.feed .mt{display:none}}
+.empty{padding:2.2rem 1.2rem;text-align:center;background:#0f1e31;border:1px dashed rgba(201,210,220,.3)}
+.empty b{display:block;font:800 1.8rem var(--fd);font-stretch:75%;text-transform:uppercase}
+.empty span{color:var(--soft)}
+
+.note{padding:1.6rem 0;color:var(--soft);font-size:.95rem;text-align:center}
+.foot2{padding:1.4rem clamp(1rem,4vw,3rem);border-top:1px solid rgba(201,210,220,.18);color:var(--soft);display:flex;flex-wrap:wrap;justify-content:space-between;gap:1rem;font-size:.92rem}
+.foot2__c{display:flex;flex-wrap:wrap;gap:.6rem 1.4rem}
+
+@media (max-width:960px){
+  .hero__grid{grid-template-columns:1fr}
+  .prize{max-width:560px}
+  .duo{grid-template-columns:1fr}
+}
+@media (max-width:860px){
+  :root{--bar:58px}
+  .bar__row{height:56px}
+  .bar__tick{display:none}
+  .bar__mark{flex:1;padding:0 .8rem}
+  .bar__mark b{font-size:1.35rem}
+  .bar__menu{display:block;border:0;background:transparent;color:var(--ink);font:800 1.25rem var(--fd);font-stretch:75%;text-transform:uppercase;padding:0 1rem;cursor:pointer;border-left:1px solid rgba(201,210,220,.18)}
+  .bar__nav{display:none;position:absolute;top:56px;left:0;right:0;flex-direction:column;background:#060d17;border-bottom:2px solid var(--red);padding:.4rem 0}
+  .bar__nav.open{display:flex}
+  .bar__nav a{padding:.9rem 1.2rem;font-size:1.6rem;border-bottom:1px solid rgba(201,210,220,.12)}
+  .bar__cta{font-size:1.2rem;padding:0 .9rem}
+}
+@media (max-width:700px){.keys{grid-template-columns:1fr}.list{grid-template-columns:1fr}}
+@media (max-width:560px){
+  .form{grid-template-columns:1fr}
+  .match{grid-template-columns:92px minmax(0,1fr);align-items:end}
+  .match__n{grid-column:1/-1}
+  .clock__u{min-width:64px}
+  .hero__btns .btn{flex:1 1 100%}
+}
+@media (prefers-reduced-motion:reduce){.bar__tape{animation:none}.btn{transition:none}}
+</style>
+</head>
+<body>
+<header class="bar">
+  <div class="bar__row">
+    <a class="bar__mark" href="#" aria-label="YE Esports home"><img src="assets/crest-128.webp" width="40" height="43" alt=""><b class="d">YE Esports</b></a>
+    <nav class="bar__nav" id="nav" aria-label="Kill Challenge"><a href="#rules">Rules</a><a href="#join">Register</a><a href="#submit">Submit kills</a><a href="#moments">Best moments</a><a href="#leaderboard">Leaderboard</a></nav>
+    <button class="bar__menu" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+    <a class="bar__cta" href="#submit">Submit kills</a>
+  </div>
+  <div class="bar__tick" aria-hidden="true"><div class="bar__tape">
+    <span>BGMI <b>Kill Challenge</b></span><span>21 to 31 Dec</span><span><b>Free</b> entry</span><span>Classic matches only</span><span>Every screenshot checked</span><span>One winner</span>
+    <span>BGMI <b>Kill Challenge</b></span><span>21 to 31 Dec</span><span><b>Free</b> entry</span><span>Classic matches only</span><span>Every screenshot checked</span><span>One winner</span>
+  </div></div>
+</header>
+
+<main>
+<section class="hero">
+  <div class="wrap hero__grid">
+    <div>
+      <ul class="kick"><li class="free">Free entry</li><li>BGMI</li><li>Classic matches</li></ul>
+      <h1 class="d">Kill<span>Challenge</span></h1>
+      <p class="dates">21 to 31 December 2026<small>Upload your kills every day. Most verified kills wins.</small></p>
+      <div class="clock" id="clock" aria-live="polite">
+        <span class="clock__lbl" id="clockLbl">Starts in</span>
+        <div class="clock__u"><b id="cd">--</b><span>Days</span></div>
+        <div class="clock__u"><b id="ch">--</b><span>Hours</span></div>
+        <div class="clock__u"><b id="cm">--</b><span>Mins</span></div>
+        <div class="clock__u"><b id="cs">--</b><span>Secs</span></div>
+      </div>
+      <div class="hero__btns"><a class="btn" href="#join">Register free</a><a class="btn btn--line" href="#submit">Submit kills</a></div>
+    </div>
+    <aside class="prize" aria-labelledby="prizeH">
+      <p class="prize__tag">The prize · 1 winner</p>
+      <!-- PRIZE_ART: replace this SVG with the real photo (prize.webp) when it arrives -->
+      <svg class="prize__art" viewBox="0 0 320 240" role="img" aria-label="Drawing of a pair of mobile gaming finger sleeves">
+        <defs><pattern id="weave" width="8" height="8" patternUnits="userSpaceOnUse"><path d="M0 4h8M4 0v8" stroke="rgba(247,188,55,.35)" stroke-width="1"/></pattern></defs>
+        <g transform="rotate(-14 110 130)"><rect x="70" y="40" width="64" height="170" rx="32" fill="#13243a" stroke="#f7bc37" stroke-width="3"/><rect x="70" y="40" width="64" height="170" rx="32" fill="url(#weave)"/><path d="M70 180h64" stroke="#d8110d" stroke-width="6"/></g>
+        <g transform="rotate(12 210 130)"><rect x="178" y="40" width="64" height="170" rx="32" fill="#13243a" stroke="#f7bc37" stroke-width="3"/><rect x="178" y="40" width="64" height="170" rx="32" fill="url(#weave)"/><path d="M178 180h64" stroke="#d8110d" stroke-width="6"/></g>
+      </svg>
+      <h2 class="d" id="prizeH">Spinbot GS-2P gaming sleeves</h2>
+      <p>Mobile gaming finger sleeves for smoother aim and less sweat. The player with the most verified kills wins them.</p>
+    </aside>
+  </div>
+</section>
+
+<section class="sec" id="rules">
+  <div class="wrap">
+    <div class="sec__head"><div><h2 class="d">How it works</h2></div><p>Play Classic, screenshot the result, upload it here the same day. Most verified kills by 31 Dec wins.</p></div>
+    <div class="keys">
+      <div class="key"><b>Classic</b><span>matches only. Any map. No TDM, arcade or custom rooms.</span></div>
+      <div class="key"><b>3 a day</b><span>Up to 3 matches a day, each with its result screenshot.</span></div>
+      <div class="key"><b>11:59 PM</b><span>Upload the same day you played (India time). Late uploads don't count.</span></div>
+    </div>
+    <ul class="list">
+      <li>Runs 21 Dec 2026, 12:00 AM to 31 Dec 2026, 11:59 PM. Winner announced 1 Jan.</li>
+      <li>Score = total kills from matches we approve. We check every screenshot, usually the next day.</li>
+      <li>The screenshot must show your player name, your kills and the match result screen. Edited or reused screenshots are rejected.</li>
+      <li>If players tie on kills at the end, they play one solo TDM match to decide the winner.</li>
+      <li>Free entry, one account per player. Cheating means removal. YE Esports' decision is final.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="sec sec--alt" id="play">
+  <div class="wrap duo">
+    <div class="panel" id="join">
+      <h3 class="d">Register free</h3>
+      <p>Do this once. You'll use your BGMI ID and the last 4 digits of your WhatsApp number every time you upload.</p>
+      <form class="form" id="regForm" novalidate>
+        <div class="field"><label for="r_name">Full name</label><input id="r_name" maxlength="60" autocomplete="name" required></div>
+        <div class="field"><label for="r_ign">BGMI name</label><input id="r_ign" maxlength="30" autocomplete="off" required><span class="hint">Exactly as in the game</span></div>
+        <div class="field"><label for="r_id">BGMI ID</label><input id="r_id" inputmode="numeric" maxlength="15" autocomplete="off" required><span class="hint">Numbers only, from your profile</span></div>
+        <div class="field"><label for="r_wa">WhatsApp number</label><input id="r_wa" type="tel" inputmode="tel" maxlength="16" autocomplete="tel-national" placeholder="98765 43210" required></div>
+        <div class="field"><label for="r_ig">Instagram</label><input id="r_ig" maxlength="40" autocomplete="off" placeholder="@yourname"><span class="hint">So we can tag you if you win</span></div>
+        <div class="field"><label for="r_city">City</label><input id="r_city" maxlength="40" autocomplete="address-level2"></div>
+        <label class="check"><input type="checkbox" id="r_ok"> <span>I've read the rules and I agree that YE Esports' decision is final.</span></label>
+        <div class="hp" aria-hidden="true"><label for="r_web">Leave empty</label><input id="r_web" tabindex="-1" autocomplete="off"></div>
+        <div class="full"><button class="btn" type="submit">Register</button></div>
+        <p class="msg" id="regMsg" role="status"></p>
+        <p class="hint full">We only use your number and Instagram to run this challenge. They're never shown on the leaderboard. <a href="https://yatharthayaenterprise.com/privacy/">Privacy policy</a></p>
+      </form>
+    </div>
+
+    <div class="panel" id="submit">
+      <h3 class="d">Submit kills</h3>
+      <p>Upload today's Classic matches. Each upload needs the kills and the result screenshot.</p>
+      <form class="form" id="subForm" novalidate>
+        <p class="gate" id="subGate" hidden></p>
+        <div class="field"><label for="s_id">BGMI ID</label><input id="s_id" inputmode="numeric" maxlength="15" autocomplete="off" required></div>
+        <div class="field"><label for="s_wa">WhatsApp last 4 digits</label><input id="s_wa" inputmode="numeric" maxlength="4" autocomplete="off" required></div>
+        <div class="matches" id="matches">
+          <div class="match" data-n="1"><span class="match__n">Match 1</span><div class="field"><label class="hint" for="k1">Kills</label><input id="k1" type="number" inputmode="numeric" min="0" max="99" step="1"></div><label class="pick"><input type="file" accept="image/*" id="f1"><span>Add screenshot</span></label><p class="match__st" id="st1"></p></div>
+          <div class="match" data-n="2"><span class="match__n">Match 2</span><div class="field"><label class="hint" for="k2">Kills</label><input id="k2" type="number" inputmode="numeric" min="0" max="99" step="1"></div><label class="pick"><input type="file" accept="image/*" id="f2"><span>Add screenshot</span></label><p class="match__st" id="st2"></p></div>
+          <div class="match" data-n="3"><span class="match__n">Match 3</span><div class="field"><label class="hint" for="k3">Kills</label><input id="k3" type="number" inputmode="numeric" min="0" max="99" step="1"></div><label class="pick"><input type="file" accept="image/*" id="f3"><span>Add screenshot</span></label><p class="match__st" id="st3"></p></div>
+        </div>
+        <p class="hint full">Fill only the matches you played. Up to 3 uploads a day in total. Kill screenshots only count when uploaded here, not on WhatsApp.</p>
+        <div class="full"><button class="btn" type="submit" id="subBtn">Submit for review</button></div>
+        <p class="msg" id="subMsg" role="status"></p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="leaderboard">
+  <div class="wrap">
+    <div class="sec__head"><div><h2 class="d">Leaderboard</h2></div><p>Only approved matches count. It updates after we check the screenshots.</p></div>
+    <div class="winner" id="winner" role="status"><span class="num">Winner</span><h3 class="d" id="winName"></h3><p id="winNote"></p></div>
+    <div class="lb__tools">
+      <div class="field"><label for="find">Find your rank</label><input id="find" type="search" placeholder="Type your BGMI name" autocomplete="off"></div>
+      <p class="upd" id="upd"></p>
+    </div>
+    <div id="lb"><div class="empty"><b>Loading…</b></div></div>
+  </div>
+</section>
+
+<section class="sec sec--alt" id="moments">
+  <div class="wrap duo">
+    <div>
+      <h2 class="d" style="font-size:clamp(2.6rem,7vw,4.6rem)">Got a crazy clip?</h2>
+      <p style="color:var(--soft);max-width:44ch">Clutch, wipe or crazy snipe? Send us the link to your clip. We pick the best ones and post them on <a href="https://www.instagram.com/ye.esports.official/" target="_blank" rel="noopener">@ye.esports.official</a> and this site, with a shout-out tag to you.</p>
+      <p class="hint" style="max-width:44ch">Paste a link (Instagram, YouTube, or Google Drive set to "anyone with the link"), or tap <b>Or send on WhatsApp</b> and attach the video there. You need to be registered.</p>
+    </div>
+    <div class="panel">
+      <form class="form" id="clipForm" novalidate>
+        <div class="field"><label for="c_id">BGMI ID</label><input id="c_id" inputmode="numeric" maxlength="15" autocomplete="off" required></div>
+        <div class="field"><label for="c_wa">WhatsApp last 4 digits</label><input id="c_wa" inputmode="numeric" maxlength="4" autocomplete="off" required></div>
+        <div class="field full"><label for="c_url">Link to your clip</label><input id="c_url" type="url" inputmode="url" maxlength="300" placeholder="https://" required></div>
+        <div class="field full"><label for="c_note">What happens in it? (optional)</label><input id="c_note" maxlength="200" placeholder="1v4 clutch in Pochinki"></div>
+        <label class="check"><input type="checkbox" id="c_ok"> <span>This is my clip, and YE Esports may repost it with a tag to my Instagram.</span></label>
+        <div class="full" style="display:flex;flex-wrap:wrap;gap:.8rem"><button class="btn" type="submit">Send clip link</button><a class="btn btn--wa" id="waClip" href="https://wa.me/918454886933" target="_blank" rel="noopener">Or send on WhatsApp</a></div>
+        <p class="msg" id="clipMsg" role="status"></p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<p class="note wrap">Not affiliated with Krafton, BGMI or Instagram. YE Esports' decision is final.</p>
+</main>
+
+<footer class="foot2">
+  <span>YE Esports, a division of <a href="https://yatharthayaenterprise.com/">Yatharthaya Enterprises</a>, Navi Mumbai</span>
+  <span class="foot2__c"><a href="https://wa.me/918454886933" rel="noopener" target="_blank">WhatsApp +91 84548 86933</a> <a href="mailto:esportsyatharthayaenterprise@gmail.com">esportsyatharthayaenterprise@gmail.com</a> <a href="#">Back to YE Esports</a></span>
+</footer>
+
+<script>
+{
+const SB = 'https://vowufrqiivvhrvtyirjb.supabase.co';
+const KEY = 'sb_publishable_9AKh-aaauqr2u65dFs6tFQ_xCr9Lbqw'; // public key: safe to ship, the database only allows the functions below
+const SLUG = 'dec-2026';
+const START = new Date('2026-12-21T00:00:00+05:30'), END = new Date('2026-12-31T23:59:59+05:30');
+const $ = id => document.getElementById(id);
+const now = () => new Date(Date.now() + (window.KC_SHIFT || 0));
+const H = { apikey: KEY, 'Content-Type': 'application/json' };
+async function rpc(fn, args) {
+  const r = await fetch(SB + '/rest/v1/rpc/' + fn, { method: 'POST', headers: H, body: JSON.stringify(args || {}) });
+  if (!r.ok) throw new Error('rpc ' + r.status);
+  return r.json();
+}
+const ERR = {
+  already_registered: 'This BGMI ID is already registered. You can go straight to Submit kills.',
+  invalid: 'Some details look wrong. Check your BGMI ID (numbers only) and a 10-digit WhatsApp number.',
+  rules: 'Tick the box to agree to the rules.',
+  not_found: "We couldn't find that BGMI ID with those WhatsApp digits. Check both, or register first.",
+  day_full: "You've already uploaded 3 matches today. Come back tomorrow.",
+  not_started: 'Uploads open on 21 Dec at 12:00 AM (India time). Register now so you are ready.',
+  closed: 'The challenge is closed. Thanks for playing!',
+  expired: 'This took too long. Press Submit again.',
+  no_screenshot: "The screenshot didn't upload. Try again.",
+  duplicate: 'That screenshot was already submitted.',
+  permission: 'Tick the box to give us permission to repost.',
+  too_many: "You've sent 3 clips in the last day. Try again tomorrow.",
+  net: "Couldn't connect. Check your internet and try again."
+};
+const say = (el, text, good) => { el.textContent = text; el.className = 'msg ' + (good ? 'good' : 'bad'); };
+
+/* countdown */
+let info = null;
+function tick() {
+  const n = now();
+  const before = n < START, after = n > END;
+  const clock = $('clock');
+  if (after) { clock.innerHTML = '<span class="clock__done">Challenge closed</span>'; return; }
+  const t = (before ? START : END) - n;
+  $('clockLbl').textContent = before ? 'Starts in' : 'Ends in';
+  const d = Math.floor(t / 864e5), h = Math.floor(t / 36e5) % 24, m = Math.floor(t / 6e4) % 60, s = Math.floor(t / 1e3) % 60;
+  $('cd').textContent = d; $('ch').textContent = String(h).padStart(2, '0'); $('cm').textContent = String(m).padStart(2, '0'); $('cs').textContent = String(s).padStart(2, '0');
+}
+tick(); setInterval(tick, 1000);
+
+function setPhase() {
+  const n = now(), closed = info ? info.closed : n > END, notYet = info ? (!info.open && !info.closed) : n < START;
+  const gate = $('subGate');
+  if (closed) { gate.hidden = false; gate.textContent = 'Challenge closed. Uploads ended on 31 Dec at 11:59 PM. See the final leaderboard below.';
+    $('subForm').querySelectorAll('input,button').forEach(x => x.disabled = true); }
+  else if (notYet) { gate.hidden = false; gate.textContent = 'Uploads open on 21 Dec at 12:00 AM (India time). Register now so you are ready.'; }
+  else gate.hidden = true;
+}
+setPhase();
+
+/* leaderboard */
+let rows = [];
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const SK = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="7" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M12 1.5v6M12 16.5v6M1.5 12h6M16.5 12h6" stroke="currentColor" stroke-width="2.4"/></svg>';
+const kills = n => '<span class="kc">' + SK + n + '<span class="hp">kills</span></span>';
+function draw() {
+  const q = $('find').value.trim().toLowerCase();
+  const box = $('lb');
+  if (!rows.length) { box.innerHTML = '<div class="empty"><b>Leaderboard opens after the first verified kills.</b><span>Approved matches appear here.</span></div>'; return; }
+  const list = q ? rows.filter(r => r.bgmi_name.toLowerCase().includes(q)) : rows;
+  if (!list.length) { box.innerHTML = '<div class="empty"><b>No player found</b><span>Check the spelling of your BGMI name.</span></div>'; return; }
+  const m = r => r.matches + (r.matches == 1 ? ' match' : ' matches');
+  const row = r => '<li class="' + (r.rank <= 3 ? 'g' + r.rank : '') + (q ? ' hit' : '') + '"><span class="rk">#' + r.rank + '</span><span class="nm">' + esc(r.bgmi_name) + '</span><span class="mt">' + m(r) + '</span>' + kills(r.total_kills) + '</li>';
+  if (q) { box.innerHTML = '<ol class="feed">' + list.map(row).join('') + '</ol>'; return; }
+  const top = list.slice(0, 3), rest = list.slice(3);
+  box.innerHTML = '<div class="pod">' + top.map((r, i) => '<div class="pod__c p' + Math.min(r.rank, 3) + '"><span class="pod__r">#' + r.rank + '</span><span class="pod__n">' + esc(r.bgmi_name) + '</span>' + kills(r.total_kills) + '<span class="pod__m">' + m(r) + '</span></div>').join('') + '</div>' +
+    (rest.length ? '<ol class="feed">' + rest.map(row).join('') + '</ol>' : '');
+}
+$('find').addEventListener('input', draw);
+async function loadBoard() {
+  try {
+    const [i, lb] = await Promise.all([rpc('kc_info', { p_slug: SLUG }), rpc('kc_leaderboard', { p_slug: SLUG })]);
+    info = i; rows = lb || []; draw(); setPhase();
+    $('upd').textContent = i && i.last_updated ? 'Last updated ' + new Date(i.last_updated).toLocaleString('en-IN', { timeZone: 'Asia/Kolkata', day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit' }) + ' IST' : '';
+    if (i && i.winner_name) { $('winner').classList.add('show'); $('winName').textContent = i.winner_name; $('winNote').textContent = i.winner_note || 'Winner of the YE Esports Kill Challenge.'; }
+  } catch (e) { $('lb').innerHTML = '<div class="empty"><b>Couldn\'t load the leaderboard</b><span>Check your connection and refresh the page.</span></div>'; }
+}
+loadBoard();
+
+/* register */
+$('regForm').addEventListener('submit', async e => {
+  e.preventDefault(); const m = $('regMsg'), b = e.submitter || e.target.querySelector('button');
+  if ($('r_web').value) return;
+  const v = id => $(id).value.trim();
+  const id = v('r_id').replace(/\D/g, ''), wa = v('r_wa').replace(/\D/g, '').slice(-10);
+  if (v('r_name').length < 2) return say(m, 'Add your full name.'), $('r_name').focus();
+  if (v('r_ign').length < 2) return say(m, 'Add your BGMI name.'), $('r_ign').focus();
+  if (!/^\d{5,15}$/.test(id)) return say(m, 'BGMI ID should be numbers only, like 5123456789.'), $('r_id').focus();
+  if (!/^[6-9]\d{9}$/.test(wa)) return say(m, 'Add a 10-digit Indian WhatsApp number.'), $('r_wa').focus();
+  if (!$('r_ok').checked) return say(m, ERR.rules);
+  b.disabled = true; say(m, 'Registering…', true);
+  try {
+    const r = await rpc('kc_register', { p_full_name: v('r_name'), p_bgmi_name: v('r_ign'), p_bgmi_id: id, p_instagram: v('r_ig'), p_whatsapp: wa, p_city: v('r_city'), p_agreed: true });
+    if (r.ok) { say(m, "You're in. Submit your kills daily.", true); $('s_id').value = id; $('s_wa').value = wa.slice(-4); e.target.reset(); }
+    else say(m, ERR[r.error] || ERR.invalid);
+  } catch (x) { say(m, ERR.net); }
+  b.disabled = false;
+});
+
+/* screenshot picker: preview + shrink */
+for (const n of [1, 2, 3]) {
+  $('f' + n).addEventListener('change', ev => {
+    const f = ev.target.files[0], lab = ev.target.parentElement;
+    lab.querySelectorAll('img').forEach(x => x.remove());
+    lab.querySelector('span').textContent = f ? f.name : 'Add screenshot';
+    if (f) { const im = new Image(); im.alt = ''; im.src = URL.createObjectURL(f); lab.insertBefore(im, lab.querySelector('span')); }
+  });
+}
+function shrink(file) {
+  return new Promise((ok, no) => {
+    const img = new Image(), url = URL.createObjectURL(file);
+    img.onload = () => {
+      const max = 1600, s = Math.min(1, max / Math.max(img.width, img.height));
+      const c = document.createElement('canvas'); c.width = Math.round(img.width * s); c.height = Math.round(img.height * s);
+      c.getContext('2d').drawImage(img, 0, 0, c.width, c.height); URL.revokeObjectURL(url);
+      c.toBlob(b => b ? ok(b) : no(new Error('img')), 'image/jpeg', 0.82);
+    };
+    img.onerror = () => no(new Error('img')); img.src = url;
+  });
+}
+const rid = () => (crypto.randomUUID ? crypto.randomUUID() : Date.now().toString(36) + Math.random().toString(36).slice(2));
+
+/* submit kills */
+$('subForm').addEventListener('submit', async e => {
+  e.preventDefault(); const m = $('subMsg'), b = $('subBtn');
+  const id = $('s_id').value.replace(/\D/g, ''), l4 = $('s_wa').value.replace(/\D/g, '');
+  if (!/^\d{5,15}$/.test(id)) return say(m, 'Add your BGMI ID (numbers only).'), $('s_id').focus();
+  if (!/^\d{4}$/.test(l4)) return say(m, 'Add the last 4 digits of your WhatsApp number.'), $('s_wa').focus();
+  const todo = [];
+  for (const n of [1, 2, 3]) {
+    const k = $('k' + n).value.trim(), f = $('f' + n).files[0]; $('st' + n).textContent = '';
+    if (!k && !f) continue;
+    if (k === '' || !/^\d{1,2}$/.test(k)) return say(m, 'Match ' + n + ': add the kills (0 to 99).'), $('k' + n).focus();
+    if (!f) return say(m, 'Match ' + n + ': add the screenshot.');
+    if (!/^image\//.test(f.type)) return say(m, 'Match ' + n + ': the screenshot must be a photo (JPG, PNG or WebP).');
+    todo.push({ n, k: +k, f });
+  }
+  if (!todo.length) return say(m, 'Add at least one match: the kills and a screenshot.');
+  b.disabled = true; say(m, 'Checking your ID…', true);
+  let start;
+  try { start = await rpc('kc_start_submit', { p_slug: SLUG, p_bgmi_id: id, p_wa_last4: l4 }); }
+  catch (x) { b.disabled = false; return say(m, ERR.net); }
+  if (!start.ok) { b.disabled = false; return say(m, ERR[start.error] || ERR.invalid); }
+  if (todo.length > start.slots_left) { b.disabled = false; return say(m, 'You can upload ' + start.slots_left + ' more match' + (start.slots_left === 1 ? '' : 'es') + ' today. Remove the extra ones.'); }
+  let done = 0;
+  for (const t of todo) {
+    const st = $('st' + t.n); st.style.color = 'var(--soft)'; st.textContent = 'Uploading…';
+    try {
+      const blob = await shrink(t.f);
+      const path = start.token + '/' + rid() + '.jpg';
+      const up = await fetch(SB + '/storage/v1/object/kc-screenshots/' + path, { method: 'POST', headers: { apikey: KEY, 'Content-Type': 'image/jpeg', 'x-upsert': 'false' }, body: blob });
+      if (!up.ok) throw new Error('up ' + up.status);
+      const r = await rpc('kc_submit', { p_token: start.token, p_kills: t.k, p_path: path });
+      if (r.ok) { done++; st.style.color = '#7fe0a3'; st.textContent = 'Submitted, pending review.'; $('k' + t.n).value = ''; $('f' + t.n).value = ''; $('f' + t.n).dispatchEvent(new Event('change')); }
+      else { st.style.color = '#ff8a80'; st.textContent = ERR[r.error] || ERR.invalid; }
+    } catch (x) { st.style.color = '#ff8a80'; st.textContent = "Upload failed. Check your internet and try this match again."; }
+  }
+  b.disabled = false;
+  if (done) say(m, 'Submitted, pending review. Hi ' + start.bgmi_name + ', we check screenshots daily and the leaderboard updates after that.', true);
+  else say(m, 'Nothing was submitted. See the messages above.');
+});
+
+/* best moments: WhatsApp option */
+const waClip = () => { const t = 'YE Esports Kill Challenge, best moment clip\nBGMI ID: ' + ($('c_id').value.trim() || '') + '\nWhat happens: ' + ($('c_note').value.trim() || '') + '\nI allow YE Esports to repost my clip and tag me.\n(Clip attached)';
+  $('waClip').href = 'https://wa.me/918454886933?text=' + encodeURIComponent(t); };
+['c_id', 'c_note'].forEach(i => $(i).addEventListener('input', waClip)); waClip();
+
+/* best moments */
+$('clipForm').addEventListener('submit', async e => {
+  e.preventDefault(); const m = $('clipMsg'), b = e.target.querySelector('button');
+  const id = $('c_id').value.replace(/\D/g, ''), l4 = $('c_wa').value.replace(/\D/g, ''), url = $('c_url').value.trim();
+  if (!/^\d{5,15}$/.test(id)) return say(m, 'Add your BGMI ID (numbers only).'), $('c_id').focus();
+  if (!/^\d{4}$/.test(l4)) return say(m, 'Add the last 4 digits of your WhatsApp number.'), $('c_wa').focus();
+  if (!/^https:\/\/\S{5,}$/.test(url)) return say(m, 'Paste the full link to your clip, starting with https://'), $('c_url').focus();
+  if (!$('c_ok').checked) return say(m, ERR.permission);
+  b.disabled = true; say(m, 'Sending…', true);
+  try {
+    const r = await rpc('kc_send_clip', { p_bgmi_id: id, p_wa_last4: l4, p_url: url, p_note: $('c_note').value.trim(), p_repost_ok: true });
+    if (r.ok) { say(m, 'Got it! If we feature your clip, we will tag you on Instagram.', true); $('c_url').value = ''; $('c_note').value = ''; $('c_ok').checked = false; }
+    else say(m, ERR[r.error] || 'That link looks wrong. Paste the full link, starting with https://');
+  } catch (x) { say(m, ERR.net); }
+  b.disabled = false;
+});
+}
+</script>
+<script>{const m=document.querySelector('.bar__menu'),n=document.getElementById('nav');m.addEventListener('click',()=>{const o=n.classList.toggle('open');m.setAttribute('aria-expanded',o)});n.addEventListener('click',e=>{if(e.target.tagName==='A'){n.classList.remove('open');m.setAttribute('aria-expanded','false')}})}</script>
+</body>
+</html>
